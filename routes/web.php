@@ -15,6 +15,7 @@ use App\Http\Controllers\Facilities\BookingController;
 use App\Http\Controllers\Facilities\FacilityAdminController;
 use App\Http\Controllers\Facilities\FaultController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\Users\ProfileController;
 use App\Http\Controllers\Users\RestrictionController;
 use App\Http\Controllers\Users\UserAdminController;
@@ -48,6 +49,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/bans', [RestrictionController::class, 'index'])->name('restrictions.index');
         Route::post('/bans', [RestrictionController::class, 'store'])->name('restrictions.store');
         Route::post('/bans/{restriction}/lift', [RestrictionController::class, 'lift'])->name('restrictions.lift');
+        Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
     });
 
     // Member A, Module 2: clubs

@@ -20,7 +20,14 @@ class CampusSettings
             $saved = Storage::disk('local')->exists(self::FILE)
                 ? (json_decode(Storage::disk('local')->get(self::FILE), true) ?: [])
                 : [];
-            self::$cache = array_replace_recursive(config('campus'), $saved);
+            $merged = array_replace_recursive(config('campus'), $saved);
+            // Lists are replaced whole, so an entry removed in System settings stays removed.
+            foreach (['facility_types', 'equipment_categories'] as $list) {
+                if (isset($saved[$list])) {
+                    $merged[$list] = $saved[$list];
+                }
+            }
+            self::$cache = $merged;
         }
 
         return self::$cache;

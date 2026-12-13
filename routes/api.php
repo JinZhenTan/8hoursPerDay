@@ -7,6 +7,7 @@
 
 use App\Http\Controllers\Api\BookingServiceController;
 use App\Http\Controllers\Api\EventServiceController;
+use App\Http\Controllers\Api\LoanServiceController;
 use App\Http\Controllers\Api\UserServiceController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
@@ -32,4 +33,6 @@ Route::middleware('api.key')->group(function () {
     Route::get('/students/{userId}/merit', [EventServiceController::class, 'getMeritSummary'])->whereNumber('userId');
 
     // Member D: Ng Wei Hong (equipment, loans)
+    Route::get('/equipment/availability', [LoanServiceController::class, 'getEquipmentAvailability']);
+    Route::get('/students/{userId}/loans', [LoanServiceController::class, 'getActiveLoans'])->whereNumber('userId');
 });

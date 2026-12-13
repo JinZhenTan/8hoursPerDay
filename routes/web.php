@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Clubs\ClubAdminController;
 use App\Http\Controllers\Clubs\ClubController;
 use App\Http\Controllers\Clubs\CommitteeController;
+use App\Http\Controllers\Equipment\CounterController;
+use App\Http\Controllers\Equipment\InventoryController;
+use App\Http\Controllers\Equipment\LoanController;
 use App\Http\Controllers\Events\EventController;
 use App\Http\Controllers\Events\ProposalController;
 use App\Http\Controllers\Facilities\BookingController;
@@ -126,7 +129,21 @@ Route::middleware('auth')->group(function () {
         Route::post('/proposals/{event}/decide', [ProposalController::class, 'decide'])->name('proposals.decide');
     });
 
-    // Module routes are added per member:
-    // Member A: users, clubs, restrictions   Member B: facilities, bookings, faults
-    // Member C: events, registrations, merit Member D: equipment, loans
+    // Member D, Modules 7 and 8: equipment inventory, loans
+    Route::middleware('role:student')->group(function () {
+        Route::get('/borrow', [LoanController::class, 'create'])->name('loans.create');
+        Route::post('/borrow', [LoanController::class, 'store'])->middleware('throttle:20,1')->name('loans.store');
+        Route::get('/loans', [LoanController::class, 'mine'])->name('loans.mine');
+        Route::post('/loans/{loan}/cancel', [LoanController::class, 'cancel'])->name('loans.cancel');
+    });
+    Route::middleware('role:facility')->group(function () {
+        Route::get('/equipment', [InventoryController::class, 'index'])->name('equipment.index');
+        Route::post('/equipment/types', [InventoryController::class, 'storeType'])->name('equipment.types.store');
+        Route::post('/equipment/{equipment}/items', [InventoryController::class, 'addItems'])->name('equipment.items.store');
+        Route::put('/equipment/items/{item}', [InventoryController::class, 'updateItem'])->name('equipment.items.update');
+        Route::post('/equipment/{equipment}/restock', [InventoryController::class, 'restock'])->name('equipment.restock');
+        Route::get('/counter', [CounterController::class, 'index'])->name('loans.counter');
+        Route::post('/counter/{loan}/collect', [CounterController::class, 'collect'])->name('loans.collect');
+        Route::post('/counter/lines/{line}/return', [CounterController::class, 'receive'])->name('loans.receive');
+    });
 });

@@ -20,4 +20,9 @@ class EquipmentItem extends Model
     {
         return $this->belongsTo(Equipment::class, 'equipment_id');
     }
+
+    public function loanLines(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LoanLine::class, 'item_id');
+    }
 }

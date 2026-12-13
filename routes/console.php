@@ -16,3 +16,6 @@ Illuminate\Support\Facades\Schedule::command('bookings:sweep')->everyMinute();
 
 // Member C: approved events that have ended become completed.
 Illuminate\Support\Facades\Schedule::call(fn () => app(App\Services\EventService::class)->completeFinished())->everyFiveMinutes();
+
+// Member D: collected loans past their due time become overdue.
+Illuminate\Support\Facades\Schedule::call(fn () => app(App\Services\LoanService::class)->sweepOverdue())->everyFiveMinutes();

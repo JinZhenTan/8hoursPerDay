@@ -88,7 +88,7 @@ class BookingController extends Controller
 
         $failed = array_keys(array_filter($this->bookings->checkPersonal($request->user(), $facility, $start, $end), fn ($ok) => ! $ok));
         if ($failed) {
-            return back()->withErrors(['booking' => 'Not booked: '.implode('; ', $failed).'.']);
+            return back()->withErrors(['booking' => 'Not booked. These rules are not met: '.implode('; ', $failed).'.']);
         }
         try {
             $booking = $this->bookings->createPersonal($request->user(), $facility, $start, $end);

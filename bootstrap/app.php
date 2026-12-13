@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role'    => \App\Http\Middleware\EnsureRole::class,
             'api.key' => \App\Http\Middleware\VerifyApiKey::class,
         ]);
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
     })

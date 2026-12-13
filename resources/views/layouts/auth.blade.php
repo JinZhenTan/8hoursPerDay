@@ -14,6 +14,7 @@
         <span class="brand-org" style="font-size: 14px">TAR UMT Penang Branch</span>
     </div>
     <section class="panel auth-card">
+        @if (session('status'))<div class="note note-ok" role="status">{{ session('status') }}</div>@endif
         @yield('content')
     </section>
     <p class="muted" style="margin: 0; font-size: 13px">Clubs, events, facilities and equipment for students and staff.</p>

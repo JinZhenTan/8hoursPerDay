@@ -13,3 +13,6 @@ Artisan::command('bookings:sweep', function (App\Services\BookingService $bookin
     $this->info($bookings->sweepNoShows().' booking(s) marked as no-shows.');
 })->purpose('Mark confirmed bookings past their check-in window as no-shows');
 Illuminate\Support\Facades\Schedule::command('bookings:sweep')->everyMinute();
+
+// Member C: approved events that have ended become completed.
+Illuminate\Support\Facades\Schedule::call(fn () => app(App\Services\EventService::class)->completeFinished())->everyFiveMinutes();

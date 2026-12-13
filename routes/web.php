@@ -6,6 +6,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Clubs\ClubAdminController;
 use App\Http\Controllers\Clubs\ClubController;
 use App\Http\Controllers\Clubs\CommitteeController;
+use App\Http\Controllers\Events\EventController;
+use App\Http\Controllers\Events\ProposalController;
 use App\Http\Controllers\Facilities\BookingController;
 use App\Http\Controllers\Facilities\FacilityAdminController;
 use App\Http\Controllers\Facilities\FaultController;
@@ -96,6 +98,32 @@ Route::middleware('auth')->group(function () {
         Route::post('/venue-requests/{booking}', [FacilityAdminController::class, 'decideVenue'])->name('venue-requests.decide');
         Route::get('/scanner', [FacilityAdminController::class, 'scanner'])->name('bookings.scanner');
         Route::post('/scanner/{booking}', [FacilityAdminController::class, 'checkIn'])->name('bookings.checkin');
+    });
+
+    // Member C, Modules 5 and 6: events, registration, attendance, merit
+    Route::middleware('role:student')->group(function () {
+        Route::get('/events', [EventController::class, 'index'])->name('events.index');
+        Route::get('/events/{event}', [EventController::class, 'show'])->name('events.show');
+        Route::post('/events/{event}/register', [EventController::class, 'register'])->name('events.register');
+        Route::get('/tickets/{registration}', [EventController::class, 'ticket'])->name('events.ticket');
+        Route::post('/tickets/{registration}/cancel', [EventController::class, 'cancel'])->name('events.cancel');
+        Route::get('/merit', [EventController::class, 'merit'])->name('merit.mine');
+    });
+    Route::middleware('role:committee')->prefix('committee')->group(function () {
+        Route::get('/proposals', [ProposalController::class, 'index'])->name('proposals.index');
+        Route::get('/proposals/new', [ProposalController::class, 'create'])->name('proposals.create');
+        Route::post('/proposals', [ProposalController::class, 'store'])->name('proposals.store');
+        Route::get('/proposals/{event}/edit', [ProposalController::class, 'edit'])->name('proposals.edit');
+        Route::put('/proposals/{event}', [ProposalController::class, 'update'])->name('proposals.update');
+        Route::delete('/proposals/{event}', [ProposalController::class, 'destroy'])->name('proposals.destroy');
+        Route::get('/scanner', [ProposalController::class, 'scanner'])->name('attendance.scanner');
+        Route::post('/scanner/{registration}', [ProposalController::class, 'markAttended'])->name('attendance.mark');
+    });
+    Route::middleware('role:advisor,admin')->group(function () {
+        Route::get('/advisor/proposals', [ProposalController::class, 'reviewList'])->name('advisor.proposals');
+        Route::get('/admin/events', [ProposalController::class, 'reviewList'])->name('admin.events.index');
+        Route::get('/proposals/{event}/review', [ProposalController::class, 'review'])->name('proposals.review');
+        Route::post('/proposals/{event}/decide', [ProposalController::class, 'decide'])->name('proposals.decide');
     });
 
     // Module routes are added per member:

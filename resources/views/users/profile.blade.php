@@ -71,7 +71,7 @@
                 <div style="padding: 14px 16px"><span class="muted" style="font-size: 13px">Clubs</span><br>
                     <b style="font-weight: 600">{{ $memberships->map(fn ($m) => $m->club->name.', '.$m->position)->join('; ') ?: 'None' }}</b></div>
                 <div style="padding: 14px 16px; border-left: 1px solid #EAEEF2"><span class="muted" style="font-size: 13px">Merit</span><br>
-                    <b style="font-weight: 600">{{ $merit }} points</b></div>
+                    <b style="font-weight: 600">{{ $merit }}{{ is_numeric($merit) ? " points" : "" }}</b></div>
                 <div style="padding: 14px 16px; border-left: 1px solid #EAEEF2"><span class="muted" style="font-size: 13px">Bans</span><br>
                     <b style="font-weight: 600">{{ $bans->map(fn ($b) => str_replace('_', ' ', $b->type).' until '.$b->end_date?->format('j M'))->join(', ') ?: 'None' }}</b></div>
             </div>

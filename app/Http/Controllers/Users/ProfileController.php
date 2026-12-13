@@ -11,6 +11,7 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
+use App\Support\ServiceClient;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -27,7 +28,8 @@ class ProfileController extends Controller
         return view('users.profile', [
             'user'        => $user,
             'memberships' => $memberships,
-            'merit'       => $user->student?->meritRecords()->sum('points'),
+            // Member C's getMeritSummary web service
+            'merit'       => $user->student ? (ServiceClient::ok($m = ServiceClient::get("students/{$user->id}/merit")) ? $m['totalPoints'] : 'unavailable') : null,
             'bans'        => $user->restrictions()->current()->get(),
         ]);
     }

@@ -6,6 +6,7 @@
  */
 
 use App\Http\Controllers\Api\BookingServiceController;
+use App\Http\Controllers\Api\EventServiceController;
 use App\Http\Controllers\Api\UserServiceController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
@@ -27,5 +28,8 @@ Route::middleware('api.key')->group(function () {
     Route::get('/bookings/{bookingId}', [BookingServiceController::class, 'getBookingDetails'])->whereNumber('bookingId');
 
     // Member C: Tang Jun Ping (events, merit)
+    Route::get('/events/{eventId}', [EventServiceController::class, 'getEventDetails'])->whereNumber('eventId');
+    Route::get('/students/{userId}/merit', [EventServiceController::class, 'getMeritSummary'])->whereNumber('userId');
+
     // Member D: Ng Wei Hong (equipment, loans)
 });

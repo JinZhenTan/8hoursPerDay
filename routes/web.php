@@ -6,6 +6,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Clubs\ClubAdminController;
 use App\Http\Controllers\Clubs\ClubController;
 use App\Http\Controllers\Clubs\CommitteeController;
+use App\Http\Controllers\Facilities\BookingController;
+use App\Http\Controllers\Facilities\FacilityAdminController;
+use App\Http\Controllers\Facilities\FaultController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Users\ProfileController;
 use App\Http\Controllers\Users\RestrictionController;
@@ -66,6 +69,33 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/clubs/{club}', [ClubAdminController::class, 'edit'])->name('admin.clubs.edit');
         Route::put('/admin/clubs/{club}', [ClubAdminController::class, 'update'])->name('admin.clubs.update');
         Route::post('/admin/clubs/{club}/appoint', [ClubAdminController::class, 'appoint'])->name('admin.clubs.appoint');
+    });
+
+    // Member B, Modules 3 and 4: facilities, faults, bookings
+    Route::get('/faults/new', [FaultController::class, 'create'])->name('faults.create');
+    Route::post('/faults', [FaultController::class, 'store'])->name('faults.store');
+    Route::middleware('role:student')->group(function () {
+        Route::get('/map', [BookingController::class, 'map'])->name('facilities.map');
+        Route::get('/facilities/{facility}/book', [BookingController::class, 'slot'])->name('facilities.slot');
+        Route::post('/facilities/{facility}/book', [BookingController::class, 'store'])->middleware('throttle:20,1')->name('facilities.book');
+        Route::get('/bookings', [BookingController::class, 'mine'])->name('bookings.mine');
+        Route::get('/bookings/{booking}', [BookingController::class, 'pass'])->name('bookings.pass');
+        Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+    });
+    Route::middleware('role:facility')->group(function () {
+        Route::get('/facilities', [FacilityAdminController::class, 'index'])->name('facilities.index');
+        Route::get('/facilities/new', [FacilityAdminController::class, 'create'])->name('facilities.create');
+        Route::post('/facilities', [FacilityAdminController::class, 'store'])->name('facilities.store');
+        Route::get('/facilities/{facility}/edit', [FacilityAdminController::class, 'edit'])->name('facilities.edit');
+        Route::put('/facilities/{facility}', [FacilityAdminController::class, 'update'])->name('facilities.update');
+        Route::get('/faults', [FaultController::class, 'index'])->name('faults.index');
+        Route::post('/faults/{fault}/start', [FaultController::class, 'startRepair'])->name('faults.start');
+        Route::post('/faults/{fault}/close', [FaultController::class, 'closeFacility'])->name('faults.close');
+        Route::post('/faults/{fault}/resolve', [FaultController::class, 'resolve'])->name('faults.resolve');
+        Route::get('/venue-requests', [FacilityAdminController::class, 'venueRequests'])->name('venue-requests.index');
+        Route::post('/venue-requests/{booking}', [FacilityAdminController::class, 'decideVenue'])->name('venue-requests.decide');
+        Route::get('/scanner', [FacilityAdminController::class, 'scanner'])->name('bookings.scanner');
+        Route::post('/scanner/{booking}', [FacilityAdminController::class, 'checkIn'])->name('bookings.checkin');
     });
 
     // Module routes are added per member:

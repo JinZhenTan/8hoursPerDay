@@ -5,6 +5,7 @@
  * Each member adds their provider routes in their own group below.
  */
 
+use App\Http\Controllers\Api\BookingServiceController;
 use App\Http\Controllers\Api\UserServiceController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
@@ -21,6 +22,10 @@ Route::middleware('api.key')->group(function () {
     Route::get('/clubs/{clubId}/members', [UserServiceController::class, 'getClubMembers'])->whereNumber('clubId');
 
     // Member B: Tan Jin Zhen (facilities, bookings)
+    Route::get('/facilities/{facilityId}/availability', [BookingServiceController::class, 'checkAvailability'])->whereNumber('facilityId');
+    Route::post('/bookings', [BookingServiceController::class, 'createBooking']);
+    Route::get('/bookings/{bookingId}', [BookingServiceController::class, 'getBookingDetails'])->whereNumber('bookingId');
+
     // Member C: Tang Jun Ping (events, merit)
     // Member D: Ng Wei Hong (equipment, loans)
 });

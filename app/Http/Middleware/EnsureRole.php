@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * Route guard by account role. Usage: ->middleware('role:staff,admin').
  * "committee" passes for a student holding a club position;
- * "advisor" passes for a staff member advising an approved club.
+ * "advisor" passes for a staff member advising an approved club;
+ * "facility" passes for Division of Facilities Management staff and admin.
  */
 class EnsureRole
 {
@@ -24,6 +25,7 @@ class EnsureRole
             $allowed = match ($role) {
                 'committee' => $user->isCommittee(),
                 'advisor'   => $user->isAdvisor(),
+                'facility'  => $user->isFacilityStaff(),
                 default     => $user->role === $role,
             };
             if ($allowed) {

@@ -113,6 +113,10 @@ class AccountsAndClubsSeeder extends Seeder
             'advisor_id' => $this->user('kavitha.raj')->id, 'status' => 'pending']);
         $this->at($photo, $this->daysAgo(1));
         ClubMembership::create(['club_id' => $photo->id, 'student_id' => $this->user('aiman.rahman')->id, 'position' => 'president', 'status' => 'pending']);
+        // Founding members named on the application; they join when Student Affairs approves.
+        foreach (['siew.huimin', 'daniel.teoh', 'nur.syafiqah', 'arjun.nair'] as $mail) {
+            ClubMembership::create(['club_id' => $photo->id, 'student_id' => $this->user($mail)->id, 'position' => 'member', 'status' => 'pending']);
+        }
     }
 
     private function foundClub(string $name, string $desc, string $founder, string $advisor, int $approvedDaysAgo): Club

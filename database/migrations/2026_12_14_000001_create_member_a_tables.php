@@ -48,7 +48,7 @@ return new class extends Migration
             $table->string('name', 100)->unique();
             $table->text('description')->nullable();
             $table->foreignId('advisor_id')->nullable()->constrained('staff', 'user_id')->nullOnDelete();
-            $table->enum('status', ['pending', 'approved', 'inactive'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'rejected', 'inactive'])->default('pending');
             $table->timestamps();
         });
 

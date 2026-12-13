@@ -3,6 +3,9 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Clubs\ClubAdminController;
+use App\Http\Controllers\Clubs\ClubController;
+use App\Http\Controllers\Clubs\CommitteeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Users\ProfileController;
 use App\Http\Controllers\Users\RestrictionController;
@@ -37,6 +40,32 @@ Route::middleware('auth')->group(function () {
         Route::get('/bans', [RestrictionController::class, 'index'])->name('restrictions.index');
         Route::post('/bans', [RestrictionController::class, 'store'])->name('restrictions.store');
         Route::post('/bans/{restriction}/lift', [RestrictionController::class, 'lift'])->name('restrictions.lift');
+    });
+
+    // Member A, Module 2: clubs
+    Route::middleware('role:student')->group(function () {
+        Route::get('/clubs', [ClubController::class, 'mine'])->name('clubs.mine');
+        Route::get('/clubs/new', [ClubController::class, 'create'])->name('clubs.create');
+        Route::post('/clubs', [ClubController::class, 'store'])->name('clubs.store');
+        Route::post('/clubs/{club}/join', [ClubController::class, 'join'])->name('clubs.join');
+        Route::post('/clubs/{club}/withdraw', [ClubController::class, 'withdraw'])->name('clubs.withdraw');
+        Route::post('/clubs/{club}/leave', [ClubController::class, 'leave'])->name('clubs.leave');
+    });
+    Route::middleware('role:committee')->prefix('committee')->group(function () {
+        Route::get('/members', [CommitteeController::class, 'members'])->name('committee.members');
+        Route::get('/requests', [CommitteeController::class, 'requests'])->name('committee.requests');
+        Route::post('/requests/{membership}', [CommitteeController::class, 'decide'])->name('committee.decide');
+        Route::get('/positions', [CommitteeController::class, 'positions'])->name('committee.positions');
+        Route::post('/positions/{membership}', [CommitteeController::class, 'changePosition'])->name('committee.position');
+        Route::post('/handover', [CommitteeController::class, 'handover'])->name('committee.handover');
+    });
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/club-applications', [ClubAdminController::class, 'applications'])->name('club-applications.index');
+        Route::post('/club-applications/{club}', [ClubAdminController::class, 'decide'])->name('club-applications.decide');
+        Route::get('/admin/clubs', [ClubAdminController::class, 'index'])->name('admin.clubs.index');
+        Route::get('/admin/clubs/{club}', [ClubAdminController::class, 'edit'])->name('admin.clubs.edit');
+        Route::put('/admin/clubs/{club}', [ClubAdminController::class, 'update'])->name('admin.clubs.update');
+        Route::post('/admin/clubs/{club}/appoint', [ClubAdminController::class, 'appoint'])->name('admin.clubs.appoint');
     });
 
     // Module routes are added per member:

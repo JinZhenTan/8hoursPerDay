@@ -5,6 +5,7 @@
  * Each member adds their provider routes in their own group below.
  */
 
+use App\Http\Controllers\Api\UserServiceController;
 use App\Support\ApiResponse;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,11 @@ Route::middleware('api.key')->group(function () {
     Route::get('/ping', fn () => ApiResponse::success(['service' => 'Campus Hub']));
 
     // Member A: Ng Shao Kang (users, restrictions, clubs)
+    Route::get('/users/{userId}', [UserServiceController::class, 'getUserInfo'])->whereNumber('userId');
+    Route::get('/users/{userId}/restrictions', [UserServiceController::class, 'checkUserRestriction'])->whereNumber('userId');
+    Route::post('/restrictions', [UserServiceController::class, 'createRestriction']);
+    Route::get('/clubs/{clubId}/members', [UserServiceController::class, 'getClubMembers'])->whereNumber('clubId');
+
     // Member B: Tan Jin Zhen (facilities, bookings)
     // Member C: Tang Jun Ping (events, merit)
     // Member D: Ng Wei Hong (equipment, loans)

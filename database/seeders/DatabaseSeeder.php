@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             FacilitiesAndBookingsSeeder::class, // Member B: facilities, personal bookings, no-shows, faults
             EventsAndMeritSeeder::class,     // Member C: proposals, venue bookings, registrations, attendance, merit
             EquipmentAndLoansSeeder::class,  // Member D: inventory, loans, late returns
+            CampusActivitySeeder::class,     // All members: a semester of everyday activity around the story
         ]);
     }
 }

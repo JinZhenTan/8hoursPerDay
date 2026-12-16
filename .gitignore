@@ -23,3 +23,6 @@ yarn-error.log
 /.zed
 /nbproject/private/
 /graphify-out/
+
+# Pictures people upload (event posters, photos)
+/public/uploads
